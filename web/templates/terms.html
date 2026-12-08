@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Terms &amp; Conditions — Rocky or Not?{% endblock %}
+{% block desc %}Terms of use for Rocky or Not?, an educational exoplanet machine-learning project.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="crumbs"><a href="/">Home</a> / Legal</span><h1>Terms &amp; Conditions</h1><p>Plain-language terms for using this educational project.</p></div></section>
+<section class="section-tight"><div class="container prose-wrap">
+<aside class="toc"><h4>On this page</h4><a href="#accept">1. Acceptance</a><a href="#use">2. Website usage</a><a href="#resp">3. User responsibilities</a><a href="#ip">4. Intellectual property</a><a href="#func">5. Functionality &amp; limits</a><a href="#acc">6. Accuracy</a><a href="#third">7. Third parties</a><a href="#prohibited">8. Prohibited activities</a><a href="#liability">9. Liability</a><a href="#changes">10. Changes</a><a href="#contact">11. Contact</a></aside>
+<article class="prose">
+<span class="updated">Last updated: December 2026</span>
+<h2 id="accept">1. Introduction and acceptance of terms</h2>
+<p>These terms apply to your use of the Rocky or Not? website, dashboard and related Streamlit application ("the Service"), developed as part of the Programming for AI Project — 2027. By using the Service you agree to these terms. If you do not agree, please do not use it.</p>
+<h2 id="use">2. Website usage requirements</h2>
+<p>The Service is provided for education and research demonstration. You may use it with any modern browser. JavaScript is needed for the dashboard, and WebGL for the interactive planet viewer on the Explore page; where WebGL is unavailable the viewer shows a still image instead.</p>
+<h2 id="resp">3. User responsibilities</h2>
+<ul><li>Use the Service lawfully and respectfully.</li><li>Do not submit personal, confidential or sensitive information through the contact form or dashboard.</li><li>Keep any downloaded model files (<code>.joblib</code>) in mind: only load pickle-based files from sources you trust.</li></ul>
+<h2 id="ip">4. Intellectual property rights</h2>
+<p>The project's source code, text, design and generated visuals belong to the project's authors and are provided for academic use. Planet data comes from the NASA Exoplanet Archive and remains subject to NASA's own data-use terms; please credit the archive when you use it. Product and library names (scikit-learn, pandas, Flask, Streamlit) belong to their respective owners.</p>
+<h2 id="func">5. Project functionality and limitations</h2>
+<ul><li>The classifier predicts a <i>radius-based</i> label ("rocky" if radius is below a chosen cutoff). It is not a measurement of composition or of habitability.</li><li>Results depend on the data available when the server downloaded it, on your settings and on random seeds.</li><li>If the NASA table cannot be downloaded, data-driven features are unavailable and the Service says so.</li><li>Training is limited by server resources; long-running requests may be refused when the server is busy.</li></ul>
+<h2 id="acc">6. Accuracy of information</h2>
+<p>Educational content (planet facts, mission history) is summarised from public sources and rounded; check primary sources such as NASA before relying on it. Model scores are shown exactly as computed on a held-out test set but do not guarantee performance on future or undetected planets.</p>
+<h2 id="third">7. Third-party services and external links</h2>
+<p>The Service links to external sites, including NASA. It loads no fonts, scripts or images from other servers. We do not control those sites and are not responsible for their content or practices.</p>
+<h2 id="prohibited">8. Prohibited activities</h2>
+<ul><li>Attempting to disrupt, overload or gain unauthorised access to the server.</li><li>Automated scraping or load-testing without permission.</li><li>Submitting malicious files, scripts or spam through the forms.</li><li>Presenting the Service's output as official NASA results.</li></ul>
+<h2 id="liability">9. Limitation of liability</h2>
+<p>The Service is provided "as is" without warranties of any kind. To the fullest extent permitted by law, the authors are not liable for any loss or damage arising from its use or from reliance on its predictions or content.</p>
+<h2 id="changes">10. Changes to terms</h2>
+<p>These terms may be updated as the project evolves; the "Last updated" date will change accordingly. Continued use means you accept the revised terms.</p>
+<h2 id="contact">11. Contact information</h2>
+<p>For questions about these terms, use the <a href="/contact">Contact Us</a> page.</p>
+</article></div></section>
+{% endblock %}

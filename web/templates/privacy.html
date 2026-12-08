@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — Rocky or Not?{% endblock %}
+{% block desc %}How Rocky or Not? handles information: what is collected, how it is used and stored, and your choices.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="crumbs"><a href="/">Home</a> / Legal</span><h1>Privacy Policy</h1><p>This policy describes exactly what this application does with information — and what it does not do.</p></div></section>
+<section class="section-tight"><div class="container prose-wrap">
+<aside class="toc"><h4>On this page</h4><a href="#intro">1. Introduction</a><a href="#collected">2. Information collected</a><a href="#use">3. How it is used</a><a href="#storage">4. Storage &amp; security</a><a href="#cookies">5. Cookies &amp; local storage</a><a href="#third">6. Third-party services</a><a href="#sharing">7. Sharing &amp; disclosure</a><a href="#rights">8. Your rights</a><a href="#children">9. Children</a><a href="#updates">10. Policy updates</a><a href="#contact">11. Contact</a></aside>
+<article class="prose">
+<span class="updated">Last updated: December 2026</span>
+<h2 id="intro">1. Introduction</h2>
+<p>Rocky or Not? is an academic machine-learning project (Programming for AI Project — 2027). It has no user accounts, no advertising and no analytics. This policy reflects how the software in this repository actually behaves. If you deploy your own copy, you are responsible for any additional logging your hosting provider performs.</p>
+<h2 id="collected">2. Information collected</h2>
+<table><tr><th>What</th><th>When</th><th>Where it goes</th></tr>
+<tr><td>Contact form: name, email address, subject, message</td><td>Only if you submit the form on the Contact page</td><td>Appended to a file on the server (<code>data/contact_messages.jsonl</code>). No email is sent.</td></tr>
+<tr><td>Dashboard inputs: pipeline settings, planet values you type, trained pipeline, saved run history, activity log</td><td>When you use the dashboard</td><td>Server memory, keyed by a random session ID. Lost when the server restarts.</td></tr>
+<tr><td>Random session ID</td><td>On first visit</td><td>Your browser's local storage, and sent as an <code>X-Session</code> header to this site's own API.</td></tr>
+<tr><td>Standard web-server logs (IP address, time, requested path, browser type)</td><td>Every request</td><td>Written by the web server or hosting platform you run this on. The application itself does not store them.</td></tr></table>
+<p>The application does not ask for, and does not need, any sensitive personal information. Please do not put any in the contact form.</p>
+<h2 id="use">3. How information is used</h2>
+<ul><li>Contact messages are used only to read and answer your message.</li><li>Dashboard inputs are used only to train, evaluate and explain pipelines for you during your session.</li><li>The session ID only links your requests together so the server can find your trained pipeline.</li></ul>
+<h2 id="storage">4. Data storage and security</h2>
+<p>Trained pipelines and history live in memory and are discarded on restart; the server keeps at most 200 sessions and drops the oldest. Contact messages persist in a plain-text file on the server until the operator deletes them. Inputs are validated on the server and requests are size-limited. No system is perfectly secure; run the application behind HTTPS if you deploy it publicly.</p>
+<h2 id="cookies">5. Cookies and tracking technologies</h2>
+<p>The application sets <b>no cookies</b> and uses no tracking pixels or analytics. It uses browser storage for three small conveniences:</p>
+<ul><li><code>localStorage: exo_sid</code> — your random session ID.</li><li><code>localStorage: exo_cfg</code> — your last dashboard pipeline settings.</li><li><code>sessionStorage: exo_intro</code> — remembers that the short logo animation has been shown, until you close the tab.</li></ul>
+<p>You can clear these at any time in your browser's site-data settings; the site still works without them.</p>
+<h2 id="third">6. Third-party services and APIs</h2>
+<ul><li><b>NASA Exoplanet Archive</b> — the <i>server</i> downloads the public <code>pscomppars</code> table from NASA's TAP service on first run. No visitor information is sent.</li><li>Links to NASA and other external sites are governed by those sites' policies.</li></ul>
+<h2 id="sharing">7. Data sharing and disclosure</h2>
+<p>The application does not sell, rent or share your information, and has no integration that sends it elsewhere. Information could be disclosed only if the operator is legally required to do so.</p>
+<h2 id="rights">8. User rights and data control</h2>
+<p>You can clear your browser storage, use the dashboard's <b>Clear history</b> button, and ask the operator (via the <a href="/contact">Contact page</a>) to access or delete a message you sent. Because dashboard data is held in memory by random ID only, the operator cannot tie it to you personally.</p>
+<h2 id="children">9. Children's privacy</h2>
+<p>The site is educational and suitable for general audiences, but it is not directed at children under 13 and does not knowingly collect their personal information. If you believe a child submitted a message, contact us and it will be deleted.</p>
+<h2 id="updates">10. Policy updates</h2>
+<p>If the application's data practices change, this page and its "Last updated" date will be changed in the same commit.</p>
+<h2 id="contact">11. Contact information</h2>
+<p>Questions about this policy: use the <a href="/contact">Contact Us</a> page.</p>
+</article></div></section>
+{% endblock %}

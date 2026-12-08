@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Rocky or Not?{% endblock %}
+{% block desc %}Send a question, bug report or suggestion about the Rocky or Not? exoplanet ML project.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="crumbs"><a href="/">Home</a> / Contact</span><h1>Contact</h1><p>Questions, bug reports or ideas? Send a message and it will be saved for the project team.</p></div></section>
+<section class="section-tight"><div class="container contact-grid">
+  <div class="card" id="formCard">
+    <form class="form" id="contactForm" novalidate>
+      <div class="grid g2" style="gap:18px">
+        <div class="field"><label for="name">Name <em>*</em></label><input class="input" id="name" name="name" autocomplete="name" maxlength="80" required><div class="err" data-for="name"></div></div>
+        <div class="field"><label for="email">Email <em>*</em></label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="120" required><div class="err" data-for="email"></div></div>
+      </div>
+      <div class="field"><label for="topic">Topic</label><select class="input" id="topic"><option>General question</option><option>Bug report</option><option>Feature suggestion</option><option>Data or model question</option><option>Privacy request</option></select></div>
+      <div class="field"><label for="subject">Subject <em>*</em></label><input class="input" id="subject" name="subject" maxlength="90" required><div class="err" data-for="subject"></div></div>
+      <div class="field"><label for="message">Message <em>*</em></label><textarea class="input" id="message" name="message" maxlength="3000" required></textarea><div class="counter"><span id="msgCount">0</span> / 3000</div><div class="err" data-for="message"></div></div>
+      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary" type="submit" id="sendBtn">Send message</button>
+    </form>
+    <div class="success" id="okBox" hidden><div class="check"><svg viewBox="0 0 24 24"><polyline points="4 13 10 19 20 6"/></svg></div><h3>Message saved</h3><p class="muted">Thank you! Your message was stored on the server for the project team. No confirmation email is sent.</p><button class="btn btn-ghost" id="againBtn" type="button">Send another</button></div>
+  </div>
+  <div class="card">
+    <div class="info-row"><div><b>Project</b><span>Programming for AI Project — 2027</span></div></div>
+    <div class="info-row"><div><b>Where messages go</b><span>A file on the server (<code>data/contact_messages.jsonl</code>). See the <a href="/privacy">Privacy Policy</a>.</span></div></div>
+    <div class="info-row"><div><b>Quick answers</b><span>Try the <a href="/#faq">FAQ</a> and <a href="/docs#troubleshooting">troubleshooting guide</a> first.</span></div></div>
+    <div class="info-row"><div><b>Data source</b><span><a href="https://exoplanetarchive.ipac.caltech.edu" target="_blank" rel="noopener noreferrer">NASA Exoplanet Archive ↗</a></span></div></div>
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const $=(s)=>document.querySelector(s), form=$('#contactForm'), msg=$('#message');
+  msg.addEventListener('input',()=>{$('#msgCount').textContent=msg.value.length;});
+  const rules={name:v=>v.trim().length>=2&&v.trim().length<=80?'':'Please enter your name (2-80 characters).',
+    email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.trim())?'':'Please enter a valid email address.',
+    subject:v=>v.trim().length>=3&&v.trim().length<=90?'':'Please add a subject (3-90 characters).',
+    message:v=>v.trim().length>=10&&v.trim().length<=3000?'':'Your message should be at least 10 characters.'};
+  function show(id,m){const i=$('#'+id);i.classList.toggle('invalid',!!m);document.querySelector('[data-for="'+id+'"]').textContent=m||'';}
+  Object.keys(rules).forEach(id=>{const el=$('#'+id);el.addEventListener('blur',()=>show(id,rules[id](el.value)));el.addEventListener('input',()=>{if(el.classList.contains('invalid'))show(id,rules[id](el.value));});});
+  form.addEventListener('submit',async e=>{e.preventDefault();let bad=null;
+    Object.keys(rules).forEach(id=>{const m=rules[id]($('#'+id).value);show(id,m);if(m&&!bad)bad=id;});
+    if(bad){$('#'+bad).focus();return;}
+    const btn=$('#sendBtn');btn.classList.add('loading');btn.disabled=true;
+    try{const topic=$('#topic').value;
+      await api('/api/contact',{body:{name:$('#name').value,email:$('#email').value,subject:'['+topic+'] '+$('#subject').value,message:msg.value,website:$('#website').value}});
+      form.hidden=true;$('#okBox').hidden=false;toast('Message saved','ok');
+    }catch(err){ if(err.data&&err.data.fields){Object.entries(err.data.fields).forEach(([k,v])=>show(k,v));} else toast(err.message,'bad'); }
+    finally{btn.classList.remove('loading');btn.disabled=false;}});
+  $('#againBtn').addEventListener('click',()=>{form.reset();$('#msgCount').textContent=0;form.hidden=false;$('#okBox').hidden=true;});
+});
+</script>{% endblock %}

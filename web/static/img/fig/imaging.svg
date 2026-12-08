@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Georgia,\x27Times New Roman\x27,serif" font-size="15" fill="#e9e4d8"><title>Direct imaging</title>
+<defs><radialGradient id="g"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".5" stop-color="#e8a93c" stop-opacity=".35"/><stop offset="1" stop-color="#e8a93c" stop-opacity="0"/></radialGradient></defs>
+<circle cx="200" cy="140" r="110" fill="url(#g)"/><circle cx="200" cy="140" r="36" fill="#0b0f17" stroke="#4a5468"/>
+<text x="200" y="145" text-anchor="middle" fill="#9aa3b2" font-size="13">mask</text>
+<circle cx="390" cy="100" r="7" fill="#9b94d6"/><line x1="402" y1="97" x2="450" y2="80" stroke="#4a5468"/><text x="456" y="84" fill="#e9e4d8">planet</text>
+<text x="40" y="274" fill="#9aa3b2">a mask blocks the star's glare</text>
+<text x="420" y="170" fill="#9aa3b2">works best for young, hot</text><text x="420" y="192" fill="#9aa3b2">planets far from their star</text>
+</svg>

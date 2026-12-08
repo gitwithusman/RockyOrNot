@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Explore the Solar System & Exoplanets — Rocky or Not?{% endblock %}
+{% block desc %}Live solar-system orbit simulator, 3D planets, planet comparison, a transit detection simulator and a timeline of space missions and exoplanet discoveries.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/charts.css') }}"><link rel="stylesheet" href="{{ asset('css/discover.css') }}">{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <span class="crumbs"><a href="/">Home</a> / Explore</span>
+  <h1>Explore other worlds</h1>
+  <p>Start with the eight planets we know best, then see how astronomers find thousands more, and why that matters for a rocky-or-not classifier.</p>
+  <div class="cta-row" style="margin:22px 0 0">
+    <a class="btn btn-ghost btn-sm" href="#solar-system">Solar System</a><a class="btn btn-ghost btn-sm" href="#planets">Planets</a><a class="btn btn-ghost btn-sm" href="#compare">Compare</a><a class="btn btn-ghost btn-sm" href="#detection">Detection</a><a class="btn btn-ghost btn-sm" href="#missions">Missions</a>
+  </div>
+</div></section>
+
+<section class="section-tight" id="solar-system"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">The Solar System</span><h2>Orbit simulator</h2><p>Orbital periods are real. Orbit sizes are drawn on a logarithmic scale so Mercury and Neptune fit on one screen. Click a planet to inspect it.</p></div>
+  <div class="card orrery-card" >
+    <div class="orrery-bar">
+      <button class="btn btn-ghost btn-sm" id="orrPlay" type="button">Pause</button>
+      <label class="orr-speed"><span>Speed</span><input id="orrSpeed" type="range" min="0" max="3" step="0.05" value="1.7"><b id="orrSpeedVal"></b></label>
+      <span class="mono dim" id="orrClock" style="margin-left:auto;font-size:.8rem"></span>
+    </div>
+    <canvas id="orrery" aria-label="Animated top-down view of the eight planets orbiting the Sun" role="img"></canvas>
+  </div>
+</div></section>
+
+<section class="section-tight" id="planets"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">The planets</span><h2>Facts about each planet</h2><p>Pick a planet. When the 3D model has loaded you can drag it to spin it.</p></div>
+  <div class="planet-tabs" id="planetTabs" role="tablist" ></div>
+  <div class="viewer card" >
+    <div class="viewer-3d"><img id="viewerImg" src="{{ asset('img/planets/earth.webp') }}" width="550" height="560" alt="Illustration of Earth" decoding="async"><canvas id="viewerCanvas" hidden data-src="{{ asset('js/planet3d.js') }}" aria-label="Interactive 3D planet" role="img"></canvas><span class="hint-drag" hidden>Drag to rotate</span></div>
+    <div class="viewer-info">
+      <div class="vi-head"><span class="tag teal" id="vType"></span><h3 id="vName"></h3><p class="muted" id="vDesc"></p></div>
+      <div class="pfacts" id="vFacts"></div>
+      <div class="note info" id="vFun"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section-tight" id="stats-charts"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">Numbers</span><h2>Distance, orbits and temperature</h2></div>
+  <div class="card" >
+    <div class="metric-tabs" id="metricTabs"></div>
+    <div id="metricChart" style="margin-top:14px"></div>
+    <p class="muted" id="metricNote" style="font-size:.85rem;margin:10px 0 0"></p>
+  </div>
+</div></section>
+
+<section class="section-tight" id="composition"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">Composition</span><h2>What planets are made of</h2><p>Composition is why "rocky or not" is a meaningful question. The layers drawn below are schematic.</p></div>
+  <div class="grid g3">
+    <div class="comp"  ><svg viewBox="0 0 200 200" class="xsec" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#6b4a3a"/><circle cx="100" cy="100" r="86" fill="#b5532e"/><circle cx="100" cy="100" r="60" fill="#d99a54"/><circle cx="100" cy="100" r="30" fill="#ffd27a"/></svg>
+      <h3>Terrestrial (rocky)</h3><ul><li><b>Core:</b> iron–nickel metal</li><li><b>Mantle:</b> silicate rock</li><li><b>Crust:</b> thin, rocky shell</li></ul><p class="muted">Mercury, Venus, Earth, Mars. Thin or no hydrogen envelope. In the dataset: small radii, mostly below ~1.6 R⊕.</p></div>
+    <div class="comp"  style="--d:.1s" ><svg viewBox="0 0 200 200" class="xsec" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#c98a5a"/><circle cx="100" cy="100" r="74" fill="#e6c9a0"/><circle cx="100" cy="100" r="44" fill="#9fb4d6"/><circle cx="100" cy="100" r="16" fill="#8a7d72"/></svg>
+      <h3>Gas giants</h3><ul><li><b>Envelope:</b> hydrogen and helium</li><li><b>Deep interior:</b> compressed (metallic) hydrogen</li><li><b>Core:</b> small, dense rock/ice (uncertain)</li></ul><p class="muted">Jupiter and Saturn. Mostly hydrogen and helium, enormous radii (≈9–11 R⊕).</p></div>
+    <div class="comp"  style="--d:.2s" ><svg viewBox="0 0 200 200" class="xsec" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#7fdde4"/><circle cx="100" cy="100" r="68" fill="#3d7bd8"/><circle cx="100" cy="100" r="30" fill="#8a7d72"/></svg>
+      <h3>Ice giants</h3><ul><li><b>Atmosphere:</b> hydrogen, helium, methane</li><li><b>Mantle:</b> hot, dense water–ammonia–methane fluid</li><li><b>Core:</b> small rocky core</li></ul><p class="muted">Uranus and Neptune (≈4 R⊕). Many exoplanets between 1.6 and 4 R⊕ may be similar "mini-Neptunes".</p></div>
+  </div>
+</div></section>
+
+<section class="section-tight" id="compare"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">Compare</span><h2>Two planets side by side</h2><p>The spheres are drawn to their true relative size.</p></div>
+  <div class="card compare" >
+    <div class="cmp-pick"><select class="input" id="cmpA" aria-label="First planet"></select><span class="vs">and</span><select class="input" id="cmpB" aria-label="Second planet"></select></div>
+    <div class="cmp-stage"><div class="cmp-side"><div class="cmp-orb" id="orbA"><img src="{{ asset('img/planets/earth.webp') }}" width="550" height="560" alt="Earth" decoding="async"></div><b id="nameA"></b></div><div class="cmp-side"><div class="cmp-orb" id="orbB"><img src="{{ asset('img/planets/neptune.webp') }}" width="550" height="560" alt="Neptune" decoding="async"></div><b id="nameB"></b></div></div>
+    <div class="table-scroll"><table class="cmp-table" id="cmpTable"></table></div>
+  </div>
+</div></section>
+
+<section class="section-tight" id="detection"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">Detection</span><h2>How exoplanets are found, and why it skews the catalogue</h2><p>About three quarters of the confirmed planets in NASA's archive were found by a single method, the transit. Change the sliders to see why that skews what we know.</p></div>
+  <div class="card transit" >
+    <canvas id="transitCv" aria-label="Transit simulation: a planet crosses a star and the brightness dips" role="img"></canvas>
+    <div class="transit-ctl">
+      <div class="range-wrap"><label for="trRp"><span>Planet radius</span><b id="trRpV"></b></label><input id="trRp" type="range" min="0.3" max="15" step="0.1" value="11.2"></div>
+      <div class="range-wrap"><label for="trRs"><span>Star radius</span><b id="trRsV"></b></label><input id="trRs" type="range" min="0.3" max="2" step="0.05" value="1"></div>
+      <div class="range-wrap"><label for="trA"><span>Distance from star</span><b id="trAV"></b></label><input id="trA" type="range" min="0.02" max="5" step="0.01" value="0.05"></div>
+    </div>
+    <div class="grid g3" style="margin-top:20px"><div class="mini"><span>Transit depth</span><b id="trDepth"></b><small>= (Rp / Rs)²</small></div><div class="mini"><span>Chance the orbit is aligned to transit</span><b id="trProb"></b><small>≈ Rs / a</small></div><div class="mini"><span>Orbital period</span><b id="trPer"></b><small>Kepler's third law (Sun-like mass)</small></div></div>
+    <p class="muted" style="font-size:.88rem;margin:14px 0 0" id="trMsg"></p>
+  </div>
+  <div class="figgrid" style="margin-top:34px">
+    {% set meth = [('Transit','transit','The planet crosses its star and dims it.','Favours large planets on close-in orbits that happen to line up with Earth.'),('Radial velocity','rv','The star wobbles from the planet\'s pull.','Favours massive planets close to bright, quiet stars.'),('Microlensing','microlensing','The planet\'s gravity briefly magnifies a background star.','Finds cold, distant planets, but each event happens only once.'),('Direct imaging','imaging','The planet is photographed itself.','Favours young, hot, massive planets far from their star.')] %}
+    {% for t,f,d,b in meth %}<figure><h3>{{ t }}</h3><div class="fig"><img src="{{ asset('img/fig/' ~ f ~ '.svg') }}" width="640" height="300" alt="Diagram of the {{ t|lower }} method" loading="lazy" decoding="async"></div><figcaption>{{ d }} <b style="font-style:normal;color:var(--amber)">Bias:</b> {{ b }}</figcaption></figure>{% endfor %}
+  </div>
+  <div class="split" style="margin-top:40px">
+    <div><h3>The radius valley</h3><p class="muted">Studies of Kepler planets (Fulton et al., 2017) found fewer planets than expected between roughly 1.5 and 2 Earth radii, separating small rocky planets from larger gas-rich ones. This is part of why 1.6 R⊕ is the project's default cutoff.</p></div>
+    <div><h3>See the bias in real data</h3><p class="muted">The dashboard's explorer plots the actual NASA catalogue by discovery method, and its bias ablation measures how much a model leans on detection features.</p><a class="btn btn-ghost btn-sm" href="/dashboard#explore">Open the data explorer</a></div>
+  </div>
+</div></section>
+
+<section class="section-tight" id="facts"><div class="container">
+  <div class="card fact-card" ><span class="eyebrow">Did you know?</span><p id="factText"></p><button class="btn btn-ghost btn-sm" id="factBtn" type="button">Another fact</button></div>
+</div></section>
+
+<section class="section" id="missions"><div class="container">
+  <div class="sec-head" ><span class="eyebrow">History</span><h2>A timeline of discovery</h2><p>Selected milestones from Solar System exploration to the exoplanet era. For current counts, the live catalogue on the dashboard is the source of truth.</p></div>
+  <div class="chips-row" id="missionFilter"></div>
+  <div class="timeline" id="missionList"></div>
+  <p class="muted" style="font-size:.85rem;margin-top:26px">Sources: NASA mission pages and NASA Exoplanet Archive. Dates are launch / arrival / announcement dates as commonly reported.</p>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/charts.js') }}" defer></script><script src="{{ asset('js/discover.js') }}" defer></script>{% endblock %}

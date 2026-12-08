@@ -1,0 +1,33 @@
+{%- from "_macros.html" import icon, logo_svg -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}Rocky or Not? — Exoplanet Machine Learning Pipeline{% endblock %}</title>
+<meta name="description" content="{% block desc %}Can a star and its orbit alone reveal whether a planet is rocky? An end-to-end scikit-learn pipeline on NASA's Exoplanet Archive, with an interactive dashboard.{% endblock %}">
+<meta name="theme-color" content="#0c1018">
+<link rel="icon" type="image/svg+xml" href="{{ asset('img/logo.svg') }}">
+<link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('exo_intro')&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+<link rel="stylesheet" href="{{ asset('css/cosmos.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="page-{{ active or 'x' }}">
+<div id="logoIntro" aria-hidden="true"><svg viewBox="0 0 48 48" width="84" height="84"><circle class="i-planet" cx="24" cy="24" r="13" fill="#5f8fa3"/><path class="i-band" d="M12.5 21c4 2 9-1 14 1s6 1 9 0" stroke="#e9e4d8" stroke-opacity=".35" stroke-width="1.6" fill="none"/><path class="i-orbit" d="M4 33c8 6 26 5 38-4" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/></svg><b>Rocky or Not?</b></div>
+<a class="skip" href="#main">Skip to content</a>
+{% include "_header.html" %}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+{% include "_footer.html" %}
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<script src="{{ asset('js/ui.js') }}" defer></script>
+<script src="{{ asset('js/cosmos.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

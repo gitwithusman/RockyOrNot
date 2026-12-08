@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Rocky or Not?{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding:80px 0 90px">
+  <div class="container split wide-l" style="align-items:center">
+    <div>
+      <span class="eyebrow">Error 404</span>
+      <h1>This page doesn't exist</h1>
+      <p>The address may be mistyped, or the page may have moved. Head back to somewhere that does exist.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="/">Back to the home page</a><a class="btn btn-ghost" href="/dashboard">Open the dashboard</a></div>
+    </div>
+    <img src="{{ asset('img/planets/mars.webp') }}" width="560" height="559" alt="Illustration of Mars" style="width:min(300px,70%);justify-self:center" decoding="async">
+  </div>
+</section>
+{% endblock %}

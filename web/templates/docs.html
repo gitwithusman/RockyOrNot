@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Documentation — Rocky or Not?{% endblock %}
+{% block desc %}Architecture, data pipeline, model, API reference, installation and troubleshooting for the Rocky or Not? exoplanet ML project.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="crumbs"><a href="/">Home</a> / Documentation</span><h1>Documentation</h1><p>Everything here describes the code that is actually in this repository.</p></div></section>
+<section class="section-tight"><div class="container prose-wrap">
+<aside class="toc"><h4>On this page</h4>
+<a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#workflow">System workflow</a><a href="#pipeline">Data processing pipeline</a><a href="#model">Model architecture</a><a href="#dataset">Dataset</a><a href="#deps">Technologies</a><a href="#install">Installation</a><a href="#run">Running the project</a><a href="#structure">Project structure</a><a href="#api">API reference</a><a href="#deploy">Deployment</a><a href="#troubleshooting">Troubleshooting</a></aside>
+<article class="prose">
+<h2 id="overview">Overview</h2>
+<p>Rocky or Not? predicts whether an exoplanet is <b>rocky</b> (radius below a cutoff, 1.6 R⊕ by default) from orbit, star, system and discovery properties. All machine learning lives in <code>pipeline_core.py</code>. Two front-ends use it: the original Streamlit app (<code>app.py</code>) and this website (<code>server.py</code> + <code>web/</code>).</p>
+
+<h2 id="architecture">Architecture</h2>
+<div class="flow">
+<div class="node"><b>Browser</b><span>HTML · CSS · JS<br>SVG charts</span></div>
+<div class="node"><b>Flask</b><span><code>server.py</code><br>pages + JSON API</span></div>
+<div class="node"><b>pipeline_core</b><span>prepare · make_pipeline · train · metrics</span></div>
+<div class="node"><b>scikit-learn</b><span>pandas · NumPy · joblib</span></div>
+</div>
+<p><code>server.py</code> imports <code>pipeline_core</code> unchanged. A background thread loads the NASA table once (<code>DataStore</code>); trained pipelines are kept per browser session in memory. <code>app.py</code> (Streamlit) imports the same module independently.</p>
+
+<h2 id="workflow">System workflow</h2>
+<ol><li><code>load_raw()</code> downloads <code>pscomppars</code> (19 columns) via the NASA TAP service, or reads <code>pscomppars.csv</code>.</li><li><code>prepare(raw, cutoff)</code> keeps planets with a radius, builds <code>is_rocky</code>, derives <code>st_class</code> (O/B/A/F/G/K/M) from the spectral type, then drops radius, spectral-type text and name.</li><li><code>train(df, cfg)</code> splits (stratified), builds the pipeline, optionally searches hyper-parameters, and scores the held-out test set.</li><li>The dashboard calls the API for training, comparison, importance, ablation and prediction.</li></ol>
+
+<h2 id="pipeline">Data processing pipeline</h2>
+<pre><code>raw table ─▶ drop rows without pl_rade ─▶ is_rocky = pl_rade &lt; cutoff
+          ─▶ drop pl_rade / pl_name / st_spectype   (assert: no radius, mass, density)
+          ─▶ train_test_split(stratify=y)
+          ─▶ ColumnTransformer
+               numeric:     SimpleImputer(strategy, add_indicator=True) ─▶ scaler
+               categorical: SimpleImputer("missing") ─▶ OneHotEncoder(min_frequency=10)
+          ─▶ classifier</code></pre>
+<p>Categorical columns are <code>discoverymethod</code>, <code>disc_facility</code> and <code>st_class</code>. Rare categories (fewer than 10 planets) are grouped as "infrequent". Because everything sits inside one <code>Pipeline</code>, imputers, scalers and encoders are fit only on training folds.</p>
+
+<h2 id="model">Model architecture</h2>
+<div class="table-scroll"><table><tr><th>Model</th><th>Settings exposed</th><th>Search grid</th></tr>
+<tr><td>Logistic Regression</td><td>C</td><td>C ∈ {0.01, 0.1, 1, 10, 100}</td></tr>
+<tr><td>Random Forest</td><td>trees, max depth, min samples per leaf</td><td>n_estimators {100, 300} × max_depth {None, 8, 16} × min_samples_leaf {1, 5}</td></tr>
+<tr><td>HistGradientBoosting</td><td>learning rate, max depth, max leaves</td><td>learning_rate {0.05, 0.1, 0.2} × max_depth {None, 4, 8} × max_leaf_nodes {15, 31}</td></tr>
+<tr><td>Dummy (baseline)</td><td>—</td><td>most-frequent class; used in model comparison only</td></tr></table></div>
+<p>Hyper-parameter search is <code>RandomizedSearchCV</code> or <code>GridSearchCV</code> with <code>StratifiedKFold</code> and F1 scoring. Class weights can be balanced. Reported test metrics: F1, ROC-AUC, PR-AUC, accuracy; the dashboard adds precision, recall and specificity at your chosen decision threshold.</p>
+
+<h2 id="dataset">Dataset description</h2>
+<p>Source: NASA Exoplanet Archive, table <code>pscomppars</code> (one row per confirmed planet, composite parameters). Columns requested:</p>
+<div class="table-scroll"><table><tr><th>Column</th><th>Meaning</th><th>Group</th></tr>
+<tr><td><code>pl_orbper</code></td><td>Orbital period (days)</td><td>Orbit</td></tr><tr><td><code>pl_orbsmax</code></td><td>Distance from star (AU)</td><td>Orbit</td></tr><tr><td><code>pl_orbeccen</code></td><td>Orbit eccentricity</td><td>Orbit</td></tr><tr><td><code>pl_insol</code></td><td>Starlight received (Earth = 1)</td><td>Orbit</td></tr>
+<tr><td><code>st_teff</code>, <code>st_rad</code>, <code>st_mass</code>, <code>st_met</code>, <code>st_logg</code></td><td>Star temperature, radius, mass, metallicity, surface gravity</td><td>Star</td></tr><tr><td><code>st_spectype</code> → <code>st_class</code></td><td>Spectral type → one letter class</td><td>Star</td></tr>
+<tr><td><code>sy_snum</code>, <code>sy_pnum</code></td><td>Stars / planets in the system</td><td>System</td></tr>
+<tr><td><code>discoverymethod</code>, <code>disc_facility</code>, <code>disc_year</code>, <code>sy_vmag</code>, <code>sy_dist</code></td><td>How, where and when found; star brightness and distance</td><td>Detection (bias)</td></tr>
+<tr><td><code>pl_rade</code></td><td>Planet radius (Earth radii) — builds the label, then deleted</td><td>Target only</td></tr></table></div>
+<p>The dataset is downloaded at run time and is not bundled. Row counts therefore depend on the day you download it; the dashboard Overview shows the real numbers for your copy.</p>
+
+<h2 id="deps">Technologies and dependencies</h2>
+<pre><code>streamlit&gt;=1.40   scikit-learn&gt;=1.3   pandas   numpy   plotly   joblib   flask&gt;=3.0</code></pre>
+<p>The website front-end uses <b>no JavaScript or CSS framework</b> and loads no web fonts, so it makes no requests to third-party servers. Charts are drawn as SVG by <code>charts.js</code>. Planet pictures are pre-rendered WebP images in <code>static/img/</code>; the only WebGL code is <code>planet3d.js</code>, which is loaded on the Explore page for the interactive planet viewer. Text uses system fonts (Georgia / Times New Roman for headings, the system sans-serif for the interface).</p>
+
+<h2 id="install">Installation</h2>
+<pre><code>python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt</code></pre>
+<p>Offline? Download the table once from the NASA Exoplanet Archive and save it as <code>pscomppars.csv</code> in the project folder (or point the <code>EXO_DATA</code> environment variable at it).</p>
+
+<h2 id="run">How to run the project</h2>
+<h3>Website + dashboard (Flask)</h3>
+<pre><code>python server.py
+# open http://127.0.0.1:8000</code></pre>
+<p>Verify the machine-learning workflow from the terminal with <code>python verify_workflow.py</code>; it prints the target, class balance, split, search, test scores and a joblib save-and-reload check from your real data.</p>
+<p>Environment variables: <code>PORT</code> (default 8000), <code>HOST</code> (default 127.0.0.1), <code>EXO_DATA</code> (CSV path), <code>EXO_MESSAGES</code> (contact-message file).</p>
+<h3>Original Streamlit lab</h3>
+<pre><code>streamlit run app.py</code></pre>
+
+<h2 id="structure">Project structure</h2>
+<pre><code>app.py                 Streamlit interface (unchanged)
+pipeline_core.py       data loading, label building, pipeline, training, metrics (unchanged)
+server.py              Flask: pages + JSON API around pipeline_core
+requirements.txt
+web/
+  templates/           base, header, footer, pages (Jinja2)
+  static/css/          site.css, dashboard.css, discover.css
+  static/js/           planet3d (Explore page only), charts, ui, home, discover, dashboard
+  static/img/          planets/, bg/ and fig/ (pre-rendered images and SVG diagrams)
+tools/                 render_planets.js, make_images.py (regenerate the images; not needed to run the site)
+data/                  contact_messages.jsonl (created on first message)</code></pre>
+
+<h2 id="api">API reference</h2>
+<p>All endpoints return JSON except downloads. Send an <code>X-Session</code> header (the site does this automatically) to keep your trained pipeline between calls. Errors look like <code>{"error": "code", "message": "…"}</code>.</p>
+<div class="table-scroll"><table><tr><th>Method &amp; path</th><th>Purpose</th></tr>
+<tr><td><code>GET /api/status</code></td><td>Data state (<code>idle|loading|ready|error</code>), versions, option lists, presets.</td></tr>
+<tr><td><code>POST /api/reload</code></td><td>Retry loading the NASA table.</td></tr>
+<tr><td><code>GET /api/overview?cutoff=</code></td><td>Class counts, missing values, discovery methods, per-year counts, column statistics.</td></tr>
+<tr><td><code>GET /api/explore?x&amp;y&amp;methods&amp;y0&amp;y1&amp;logx&amp;logy&amp;cutoff</code></td><td>Filtered scatter points (≤ 3000 shown), Spearman correlation, rocky share by method.</td></tr>
+<tr><td><code>GET /api/feature-options</code></td><td>Category options and medians used by the prediction form.</td></tr>
+<tr><td><code>POST /api/train</code></td><td>Train with the posted settings; returns metrics, ROC, PR, confusion matrix, sample predictions.</td></tr>
+<tr><td><code>GET /api/threshold?thr=</code></td><td>Confusion matrix and metrics at another decision threshold.</td></tr>
+<tr><td><code>POST /api/compare</code></td><td>Cross-validated comparison of dummy + three models.</td></tr>
+<tr><td><code>POST /api/importance</code></td><td>Permutation importance on the test set.</td></tr>
+<tr><td><code>POST /api/ablation</code></td><td>Retrain with and without detection features.</td></tr>
+<tr><td><code>POST /api/predict</code></td><td>Probability that a described planet is rocky (<code>null</code> = unknown → imputed).</td></tr>
+<tr><td><code>GET /api/history</code>, <code>POST /api/history/save</code>, <code>POST /api/history/clear</code>, <code>GET /api/history.csv</code></td><td>Saved runs and activity log.</td></tr>
+<tr><td><code>GET /api/download/pipeline</code>, <code>GET /api/download/dataset.csv</code></td><td>Trained pipeline (.joblib) and prepared dataset.</td></tr>
+<tr><td><code>POST /api/contact</code></td><td>Validated contact message, appended to a server-side file.</td></tr></table></div>
+<pre><code>curl -X POST http://127.0.0.1:8000/api/train -H "X-Session: demo" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Random Forest","cutoff":1.6,"tuning":"Off","params":{"n_estimators":200}}'</code></pre>
+
+<h2 id="deploy">Deployment</h2>
+<p>The Streamlit app can be published free on Streamlit Community Cloud (see README). The Flask site can run on any Python host: <code>gunicorn -w 1 --threads 8 -b 0.0.0.0:8000 server:app</code>. Use one worker process because trained pipelines are held in that process's memory.</p>
+
+<h2 id="troubleshooting">Troubleshooting and frequent errors</h2>
+<div class="table-scroll"><table><tr><th>Symptom</th><th>Cause and fix</th></tr>
+<tr><td>Dashboard banner: "NASA data could not be loaded"</td><td>The server could not reach <code>exoplanetarchive.ipac.caltech.edu</code>. Save the table as <code>pscomppars.csv</code> (or set <code>EXO_DATA</code>) and press <b>Retry</b>.</td></tr>
+<tr><td>"One class has only N planets"</td><td>The cutoff makes one class too small. Move the cutoff so both classes have enough planets.</td></tr>
+<tr><td>"Train a pipeline first" (409)</td><td>Explain, Predict and downloads need a trained pipeline in the same browser session. Train one, and note that restarting the server clears it.</td></tr>
+<tr><td>"The server is busy" (429)</td><td>Two trainings are already running. Wait a few seconds and retry.</td></tr>
+<tr><td>Ablation says there are no detection features</td><td>Enable the "Detection (bias) features" group and retrain.</td></tr>
+<tr><td>Planets look flat or missing</td><td>The interactive 3D viewer on the Explore page needs WebGL. Without it, the page shows a still picture of the selected planet instead; enabling hardware acceleration restores the viewer.</td></tr>
+<tr><td>Tuning is slow</td><td>Reduce search iterations or folds, or switch tuning off.</td></tr></table></div>
+</article></div></section>
+{% endblock %}

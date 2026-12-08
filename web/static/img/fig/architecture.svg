@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9a441"/></marker></defs>
+<rect width="900" height="380" fill="#0c1018"/>
+<g font-size="13" fill="#ece7db" text-anchor="middle">
+<rect x="20" y="40" width="190" height="300" rx="8" fill="#121823" stroke="#5f8fa3"/><text x="115" y="64" font-weight="700" fill="#5bbdae">Browser (client)</text>
+<text x="115" y="96" font-size="11.5">Jinja2 pages: Home, About,</text><text x="115" y="113" font-size="11.5">Explore, Dashboard, Docs,</text><text x="115" y="130" font-size="11.5">Contact, Presentation</text>
+<text x="115" y="164" font-size="11.5">ui.js · cosmos.js (canvas)</text><text x="115" y="181" font-size="11.5">charts.js (custom SVG)</text><text x="115" y="198" font-size="11.5">dashboard.js · discover.js</text><text x="115" y="215" font-size="11.5">planet3d.js (WebGL)</text>
+<text x="115" y="250" font-size="11.5">session id in localStorage</text><text x="115" y="267" font-size="11.5">sent as X-Session header</text>
+<rect x="290" y="40" width="300" height="300" rx="8" fill="#121823" stroke="#d9a441"/><text x="440" y="64" font-weight="700" fill="#d9a441">Flask server (server.py)</text>
+<text x="440" y="96" font-size="11.5">Page routes + JSON API /api/*</text><text x="440" y="113" font-size="11.5">per-session state (in memory)</text><text x="440" y="130" font-size="11.5">DataStore: background loader</text><text x="440" y="147" font-size="11.5">TRAIN_SLOTS semaphore (2)</text>
+<text x="440" y="164" font-size="11.5">gzip + versioned static cache</text><text x="440" y="181" font-size="11.5">audit_info(): split/search/baseline</text>
+<rect x="320" y="204" width="240" height="112" rx="6" fill="#161d2a" stroke="#334054"/><text x="440" y="226" font-weight="700" fill="#9b94d6">pipeline_core.py (unchanged)</text>
+<text x="440" y="248" font-size="11.5">prepare · make_pipeline · make_model</text><text x="440" y="265" font-size="11.5">train (split, CV search) · metrics</text><text x="440" y="282" font-size="11.5">scikit-learn Pipeline + joblib</text><text x="440" y="299" font-size="11.5">GRIDS · GROUPS · LABELS</text>
+<rect x="670" y="40" width="210" height="130" rx="8" fill="#121823" stroke="#7aa7d6"/><text x="775" y="64" font-weight="700" fill="#7aa7d6">NASA Exoplanet Archive</text><text x="775" y="92" font-size="11.5">TAP web service</text><text x="775" y="109" font-size="11.5">table pscomppars (19 columns)</text><text x="775" y="126" font-size="11.5">cached as pscomppars.csv</text>
+<rect x="670" y="210" width="210" height="130" rx="8" fill="#121823" stroke="#5bbdae"/><text x="775" y="234" font-weight="700" fill="#5bbdae">Files (no database)</text><text x="775" y="262" font-size="11.5">pscomppars.csv (data cache)</text><text x="775" y="279" font-size="11.5">exoplanet_pipeline.joblib</text><text x="775" y="296" font-size="11.5">contact messages (.jsonl)</text><text x="775" y="313" font-size="11.5">verification_report.txt</text>
+</g>
+<g stroke="#d9a441" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M210 130H288"/><path d="M288 160H212" /><path d="M590 105H668"/><path d="M590 270H668"/></g>
+<g font-size="10.5" fill="#a6abb5" text-anchor="middle"><text x="249" y="122">HTTP</text><text x="249" y="152">JSON</text><text x="629" y="97">download</text><text x="629" y="262">read / write</text></g>
+</svg>

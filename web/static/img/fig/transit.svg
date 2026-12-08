@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Georgia,\x27Times New Roman\x27,serif" font-size="15" fill="#e9e4d8"><title>Transit method</title>
+<defs><radialGradient id="s" cx=".4" cy=".4"><stop offset="0" stop-color="#fff2c7"/><stop offset="1" stop-color="#e8a93c"/></radialGradient></defs>
+<circle cx="320" cy="80" r="52" fill="url(#s)"/><circle cx="296" cy="88" r="12" fill="#0b0f17"/>
+<path d="M150 88h120" stroke="#4a5468" stroke-dasharray="4 5"/><path d="M262 88l-8-4v8z" fill="#4a5468"/>
+<text x="40" y="84" fill="#9aa3b2">planet</text><text x="40" y="104" fill="#9aa3b2">passes in front</text>
+<text x="400" y="84" fill="#9aa3b2">star</text>
+<line x1="40" y1="272" x2="610" y2="272" stroke="#4a5468"/><line x1="40" y1="170" x2="40" y2="272" stroke="#4a5468"/>
+<path d="M40 190H240L254 224H386L400 190H610" fill="none" stroke="#5bbdae" stroke-width="2.5"/>
+<text x="48" y="164" fill="#9aa3b2">brightness</text><text x="575" y="292" fill="#9aa3b2">time</text>
+<text x="320" y="250" text-anchor="middle" fill="#e9e4d8">dip</text>
+</svg>

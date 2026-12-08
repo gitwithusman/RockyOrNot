@@ -1,0 +1,9 @@
+# Exact versions used for the core ML pipeline verification on 2026-12-08.
+# This file documents the tested core environment; Flask and Streamlit were not
+# installed in that audit environment, so their front-end runtime is not claimed.
+# Python 3.13.5
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+scipy==1.17.0
+joblib==1.5.3

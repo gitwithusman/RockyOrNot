@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Georgia,\x27Times New Roman\x27,serif" font-size="15" fill="#e9e4d8"><title>Microlensing method</title>
+<circle cx="60" cy="75" r="10" fill="#e8a93c"/><text x="30" y="108" fill="#9aa3b2">distant star</text>
+<circle cx="320" cy="75" r="20" fill="#c9833c"/><circle cx="350" cy="75" r="5" fill="#9b94d6"/><text x="270" y="118" fill="#9aa3b2">star and planet</text>
+<path d="M70 75 Q 320 25 580 75" stroke="#4a5468" fill="none" stroke-dasharray="4 5"/><path d="M70 75 Q 320 125 580 75" stroke="#4a5468" fill="none" stroke-dasharray="4 5"/>
+<circle cx="585" cy="75" r="8" fill="#e9e4d8"/><text x="545" y="108" fill="#9aa3b2">us</text>
+<line x1="40" y1="285" x2="610" y2="285" stroke="#4a5468"/><line x1="40" y1="165" x2="40" y2="285" stroke="#4a5468"/>
+<path d="M40 272 C 150 270,230 262,270 240 C 292 226,305 214,314 206 L 320 186 L 326 206 C 335 214,348 226,370 240 C 410 262,490 270,610 272" fill="none" stroke="#5bbdae" stroke-width="2.5"/>
+<text x="48" y="160" fill="#9aa3b2">apparent brightness</text><text x="575" y="300" fill="#9aa3b2">time</text>
+<text x="400" y="205" fill="#e9e4d8">a brief extra bump</text><text x="400" y="225" fill="#e9e4d8">comes from the planet</text>
+</svg>

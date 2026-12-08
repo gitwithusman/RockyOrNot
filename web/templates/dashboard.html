@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Dashboard — Rocky or Not?{% endblock %}
+{% block desc %}Interactive exoplanet machine-learning dashboard: explore NASA's catalogue, train and tune pipelines, compare models, explain predictions and classify your own planet.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/charts.css') }}"><link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">{% endblock %}
+{% block content %}
+<div class="dash container-wide">
+  <aside class="dnav" id="dnav" aria-label="Dashboard sections">
+    <div class="dnav-title">Dashboard</div>
+    {% set items = [('overview','grid','Overview'),('explore','database','Data Explorer'),('train','cpu','Train Pipeline'),('compare','scale','Compare Models'),('explain','eye','Explain & Bias'),('predict','rocket','Try a Planet'),('history','history','History & Export'),('system','server','System')] %}
+    {% for k,ic,t in items %}<a class="dn-item" href="#{{ k }}" data-view="{{ k }}">{{ icon(ic) }}<span>{{ t }}</span></a>{% endfor %}
+    <div class="dnav-status card" id="dnavStatus"></div>
+  </aside>
+  <section class="dmain">
+    <header class="dtop">
+      <div><h1 id="dTitle">Overview</h1><p class="muted" id="dSub"></p></div>
+      <div class="dtop-right">
+        <div class="cut-ctl" title="Planets smaller than this are labelled rocky"><label for="gCut">Rocky cutoff <b id="gCutV">1.6 R⊕</b></label><input id="gCut" type="range" min="1" max="4" step="0.1" value="1.6"></div>
+        <div class="pills" id="dPills"></div>
+      </div>
+    </header>
+    <div id="view" class="view" aria-live="polite"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/charts.js') }}" defer></script><script src="{{ asset('js/dashboard.js') }}" defer></script>{% endblock %}

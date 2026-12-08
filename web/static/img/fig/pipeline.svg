@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" font-family="Georgia,'Times New Roman',serif" font-size="15" fill="#e9e4d8">
+<title>Pipeline overview</title>
+<g stroke="#4a5468" fill="none" stroke-width="1.5">
+<rect x="10" y="40" width="130" height="70" rx="3"/><rect x="190" y="40" width="130" height="70" rx="3"/><rect x="370" y="40" width="130" height="70" rx="3"/><rect x="550" y="40" width="130" height="70" rx="3"/><rect x="730" y="40" width="150" height="70" rx="3"/>
+</g>
+<g stroke="#d9a441" stroke-width="1.5"><path d="M140 75h50M320 75h50M500 75h50M680 75h50"/></g>
+<g text-anchor="middle"><text x="75" y="70">NASA</text><text x="75" y="92" fill="#9aa3b2" font-size="13">pscomppars</text>
+<text x="255" y="70">Prepare</text><text x="255" y="92" fill="#9aa3b2" font-size="13">label and clean</text>
+<text x="435" y="70">Train</text><text x="435" y="92" fill="#9aa3b2" font-size="13">cross-validated</text>
+<text x="615" y="70">Evaluate</text><text x="615" y="92" fill="#9aa3b2" font-size="13">held-out test set</text>
+<text x="805" y="70">Explain</text><text x="805" y="92" fill="#9aa3b2" font-size="13">importance, bias check</text></g></svg>

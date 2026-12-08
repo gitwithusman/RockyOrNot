@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Georgia,\x27Times New Roman\x27,serif" font-size="15" fill="#e9e4d8"><title>Radial velocity method</title>
+<ellipse cx="320" cy="75" rx="130" ry="36" fill="none" stroke="#4a5468" stroke-dasharray="4 6"/>
+<circle cx="320" cy="75" r="34" fill="#e8a93c"/><circle cx="450" cy="75" r="9" fill="#9b94d6"/>
+<text x="40" y="70" fill="#9aa3b2">the star wobbles</text><text x="40" y="90" fill="#9aa3b2">as the planet orbits</text>
+<line x1="40" y1="285" x2="610" y2="285" stroke="#4a5468"/><line x1="40" y1="185" x2="40" y2="285" stroke="#4a5468"/>
+<path d="M40 235 C 90 195,160 195,205 235 S 320 275,365 235 S 480 195,525 235 S 590 265 610 250" fill="none" stroke="#5bbdae" stroke-width="2.5"/>
+<text x="48" y="172" fill="#9aa3b2">speed toward or away from us</text><text x="575" y="300" fill="#9aa3b2">time</text>
+</svg>

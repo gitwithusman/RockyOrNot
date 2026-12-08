@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Project Presentation — Rocky or Not?{% endblock %}
+{% block desc %}An animated ten-slide presentation of the Rocky or Not? exoplanet machine-learning project: problem, objectives, technologies, architecture, features, implementation, results and future work.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/presentation.css') }}">{% endblock %}
+{% block content %}
+<section class="pres-wrap" id="deckWrap">
+  <div class="container pres-head"><div><span class="eyebrow">Project Overview</span><h1 class="no-split pres-h">Project presentation</h1></div>
+    <p class="muted">Use the arrow keys, swipe, or the buttons. Press <kbd>F</kbd> for full screen.</p></div>
+  <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Project presentation">
+    <div class="deck-bg" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i></div>
+    <div class="slides" id="slides">
+
+      <article class="slide" aria-label="Slide 1 of 10" data-title="Title">
+        <div class="s-grid two"><div>
+          <span class="stag">Programming for AI Project — 2027</span>
+          <h2 class="big">Rocky or <em>not?</em></h2>
+          <p class="lead">Can a star and the shape of an orbit tell us whether an exoplanet is rocky, without ever looking at its size?</p>
+          <p class="muted">An end-to-end scikit-learn pipeline on NASA's Exoplanet Archive, with an interactive web dashboard.</p></div>
+          <div class="art"><img class="p1" src="{{ asset('img/planets/oceanExo.webp') }}" alt="A rocky planet with oceans" width="550" height="560"><img class="p2" src="{{ asset('img/planets/gasExo.webp') }}" alt="A banded gas giant" width="550" height="560"></div></div>
+      </article>
+
+      <article class="slide" aria-label="Slide 2 of 10" data-title="Problem">
+        <span class="stag">The problem</span><h2>Why "rocky or not" is harder than it looks</h2>
+        <div class="s-grid three">
+          <div class="c3d"><b>Label leakage</b><p>If radius, mass or density reaches the model, the answer is almost given away.</p></div>
+          <div class="c3d"><b>Detection bias</b><p>Telescopes favour certain planets, so a model can learn how a planet was found instead of what it is.</p></div>
+          <div class="c3d"><b>Missing data</b><p>Many catalogue entries lack stellar or orbital values and must be filled without peeking at test data.</p></div></div>
+      </article>
+
+      <article class="slide" aria-label="Slide 3 of 10" data-title="Objectives">
+        <span class="stag">Objectives</span><h2>What the project sets out to do</h2>
+        <ol class="obj"><li>Use the radius only to build the label, then delete it.</li><li>Keep all preprocessing inside one Pipeline, fitted on training data only.</li><li>Compare Logistic Regression, Random Forest and HistGradientBoosting with cross-validation.</li><li>Report honest scores from a held-out, stratified test set.</li><li>Measure detection bias with a feature-group ablation.</li><li>Make every step visible through a dashboard.</li></ol>
+      </article>
+
+      <article class="slide" aria-label="Slide 4 of 10" data-title="Technologies">
+        <span class="stag">Technologies</span><h2>The stack, exactly as implemented</h2>
+        <div class="s-grid four">
+          <div class="c3d"><b>Data and ML</b><p>Python · pandas · NumPy · scikit-learn · joblib</p></div>
+          <div class="c3d"><b>Backend</b><p>Flask (JSON API) · background data loader · training slots</p></div>
+          <div class="c3d"><b>Frontend</b><p>HTML · CSS · vanilla JavaScript · custom SVG charts · Canvas · WebGL</p></div>
+          <div class="c3d"><b>Data source</b><p>NASA Exoplanet Archive TAP service, table pscomppars</p></div></div>
+        <p class="muted small">The original interface (Streamlit and Plotly) is kept in app.py. There is no database.</p>
+      </article>
+
+      <article class="slide" aria-label="Slide 5 of 10" data-title="Architecture">
+        <span class="stag">System architecture</span><h2>How the parts talk to each other</h2>
+        <figure class="shot wide"><img src="{{ asset('img/fig/architecture.svg') }}" alt="Architecture diagram: browser, Flask server, pipeline_core, NASA archive and files" width="900" height="380"></figure>
+      </article>
+
+      <article class="slide" aria-label="Slide 6 of 10" data-title="Features">
+        <span class="stag">Main features</span><h2>What you can do on the site</h2>
+        <div class="s-grid three">
+          <div class="c3d"><b>Dashboard</b><p>Overview, explorer, training, model comparison, explanations, prediction, history.</p></div>
+          <div class="c3d"><b>Explore</b><p>Solar System, planet comparison, detection methods and missions.</p></div>
+          <div class="c3d"><b>Audit card</b><p>Every run shows its split, baseline, search space and number of model fits.</p></div>
+          <div class="c3d"><b>Try a planet</b><p>Describe a planet and get a probability of rocky.</p></div>
+          <div class="c3d"><b>Download</b><p>The trained Pipeline as a .joblib file, plus run history as CSV.</p></div>
+          <div class="c3d"><b>Verification</b><p>verify_workflow.py prints every value a viva asks for.</p></div></div>
+      </article>
+
+      <article class="slide" aria-label="Slide 7 of 10" data-title="Implementation">
+        <span class="stag">Implementation</span><h2>From raw table to saved model</h2>
+        <ol class="flow"><li><b>Load</b>NASA table</li><li><b>Label</b>radius &lt; cutoff</li><li><b>Split</b>stratified, seeded</li><li><b>Pipeline</b>impute · scale · encode</li><li><b>Search</b>CV, F1</li><li><b>Test</b>held-out once</li><li><b>Save</b>joblib</li></ol>
+        <p class="muted">Search names follow the <code>model__param</code> convention. Total fits = candidates × folds + 1 refit (Random Forest grid: 12 × 5 + 1 = 61).</p>
+      </article>
+
+      <article class="slide" aria-label="Slide 8 of 10" data-title="Results">
+        <span class="stag">Results and screenshots</span><h2>The finished application</h2>
+        <div class="s-grid three shots">
+          <figure class="shot"><img loading="lazy" src="{{ asset('img/shots/home.webp') }}" alt="Screenshot of the home page" width="800" height="500"><figcaption>Home</figcaption></figure>
+          <figure class="shot"><img loading="lazy" src="{{ asset('img/shots/dashboard.webp') }}" alt="Screenshot of the dashboard" width="800" height="500"><figcaption>Dashboard</figcaption></figure>
+          <figure class="shot"><img loading="lazy" src="{{ asset('img/shots/discover.webp') }}" alt="Screenshot of the Explore page" width="800" height="500"><figcaption>Explore</figcaption></figure></div>
+        <p class="muted small">Model scores are produced live from your own run of the dashboard or <code>verify_workflow.py</code>; none are quoted here.</p>
+      </article>
+
+      <article class="slide" aria-label="Slide 9 of 10" data-title="Future work">
+        <span class="stag">Future improvements</span><h2>Where it could go next</h2>
+        <ul class="obj"><li>Probability calibration for trustworthy percentages.</li><li>Nested cross-validation to remove selection optimism.</li><li>A production server and a model registry.</li><li>Scheduled retraining when the NASA table changes.</li><li>Automated tests in continuous integration.</li></ul>
+      </article>
+
+      <article class="slide" aria-label="Slide 10 of 10" data-title="Conclusion">
+        <div class="s-grid two"><div>
+          <span class="stag">Conclusion</span><h2>Honest machine learning, made visible</h2>
+          <p class="lead">The pipeline avoids leakage by design, evaluates once on unseen planets, and shows how much telescope bias it carries.</p>
+          <p><a class="btn btn-primary" href="/dashboard">Open the dashboard</a> <a class="btn btn-ghost" href="/docs">Read the docs</a></p></div>
+          <div class="art"><img class="p1" src="{{ asset('img/planets/earth.webp') }}" alt="Earth" width="550" height="560"><img class="p2" src="{{ asset('img/planets/saturnBall.webp') }}" alt="Ringed planet" width="550" height="560"></div></div>
+      </article>
+    </div>
+    <div class="deck-ui">
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <button class="btn btn-ghost btn-sm" id="prev" type="button" aria-label="Previous slide">← Previous</button>
+      <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+      <span class="count" id="count" aria-live="polite">1 / 10</span>
+      <button class="btn btn-primary btn-sm" id="next" type="button" aria-label="Next slide">Next →</button>
+      <button class="btn btn-ghost btn-sm" id="fs" type="button" aria-label="Toggle full screen">⛶ Full screen</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/presentation.js') }}" defer></script>{% endblock %}

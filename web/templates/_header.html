@@ -1,0 +1,32 @@
+{%- from "_macros.html" import icon, logo_svg -%}
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="logo" href="/" aria-label="Rocky or Not? home">{{ logo_svg() }}<span>Rocky or Not?</span></a>
+    <nav aria-label="Main navigation" style="display:contents">
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nl {{ 'active' if active=='home' }}" href="/">Home</a></li>
+      <li><a class="nl {{ 'active' if active=='about' }}" href="/about">About</a></li>
+      <li class="has-dd">
+        <button class="nl {{ 'active' if active=='discover' }}" type="button" aria-haspopup="true" aria-expanded="false">Explore<span class="caret"></span></button>
+        <ul class="dd">
+          <li><a href="/discover#solar-system">Solar System</a></li>
+          <li><a href="/discover#planets">The Planets</a></li>
+          <li><a href="/discover#compare">Compare Planets</a></li>
+          <li><a href="/discover#detection">How Exoplanets Are Found</a></li>
+          <li><a href="/discover#missions">Missions</a></li>
+          <li><a href="/dashboard#explore">Exoplanet Data Explorer</a></li>
+        </ul>
+      </li>
+      <li><a class="nl {{ 'active' if active=='dashboard' }}" href="/dashboard">Dashboard</a></li>
+      <li><a class="nl {{ 'active' if active=='presentation' }}" href="/presentation">Presentation</a></li>
+      <li><a class="nl {{ 'active' if active=='docs' }}" href="/docs">Documentation</a></li>
+      <li><a class="nl {{ 'active' if active=='contact' }}" href="/contact">Contact</a></li>
+      <li class="mob-cta"><a class="btn btn-primary" href="/dashboard">Open the dashboard</a></li>
+    </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm cta-nav" href="/dashboard">Open the dashboard</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+  <span id="scrollBar" aria-hidden="true"></span>
+</header>
+<div class="menu-scrim" id="menuScrim"></div>

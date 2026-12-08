@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/charts.css') }}"><link rel="preload" as="image" href="{{ asset('img/planets/oceanExo.webp') }}">{% endblock %}
+{% block content %}
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="chip">A machine-learning project on NASA exoplanet data</span>
+        <h1>Rocky or <em>not?</em></h1>
+        <p class="lead">Can a star and the shape of an orbit tell us whether a planet is rocky, without ever looking at its size?</p>
+        <p class="sub">This project builds a careful scikit-learn pipeline on NASA's catalogue of confirmed exoplanets. You can train it, test it on planets it has never seen, and then check how much of its skill comes from physics and how much from the way telescopes happen to find planets.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/dashboard">Open the dashboard</a>
+          <a class="btn btn-ghost" href="/discover">Explore the planets</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img class="a1" src="{{ asset('img/planets/oceanExo.webp') }}" width="550" height="560" alt="Illustration of a rocky planet with oceans and continents" fetchpriority="high" decoding="async">
+        <img class="a2" src="{{ asset('img/planets/gasExo.webp') }}" width="550" height="560" alt="Illustration of a banded gas giant planet" decoding="async">
+        <figcaption>A rocky world and a gas giant, rendered for this site.</figcaption>
+      </figure>
+    </div>
+    <div class="hero-facts">
+      <div><b>17</b><span>input features, none of them a planet's size</span></div>
+      <div><b>3 + 1</b><span>models compared, plus a do-nothing baseline</span></div>
+      <div><b data-live="rows">—</b><span id="heroLiveLbl">planets in the NASA catalogue</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="intro">
+  <div class="container split wide-l">
+    <div data-reveal>
+      <span class="eyebrow">The question</span>
+      <h2>What can a star and an orbit reveal?</h2>
+      <p class="lede">NASA's Exoplanet Archive lists thousands of confirmed planets. For most of them we know how long the year is, how bright the star is and little else about the planet itself.</p>
+      <p class="muted">Rocky or Not? asks whether that is enough to separate small, rocky worlds from larger ones rich in gas or ice. The catch is that the answer is easy to fake. A planet's radius gives the label away, so the project uses the radius once to build the label and then removes it, and a check in the code confirms it is gone before any model is trained.</p>
+      <p class="muted">The second catch is detection bias. Telescopes find some planets far more easily than others, so a model can look clever just by learning which instrument found what. The bias check in the dashboard measures that effect directly.</p>
+    </div>
+    <table class="spec" data-reveal>
+      <caption>What the model is allowed to see</caption>
+      <tr><th>Orbital period</th><td>how long one year is, in days</td></tr>
+      <tr><th>Star temperature</th><td>kelvin</td></tr>
+      <tr><th>Starlight received</th><td>relative to Earth</td></tr>
+      <tr><th>Discovery method</th><td>kept in a separate group so its effect can be tested</td></tr>
+      <tr class="gone"><th>Planet radius</th><td>used to build the label, then deleted</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Method</span><h2>From the catalogue to a verdict</h2><p>Six stages, in the order the pipeline runs them.</p></div>
+    <figure class="fig" style="margin-bottom:40px"><img src="{{ asset('img/fig/pipeline.svg') }}" width="900" height="150" alt="Flow from NASA data, to preparation, training, evaluation and explanation" loading="lazy" decoding="async"><figcaption>The overall flow. Each stage is a function in <code>pipeline_core.py</code>.</figcaption></figure>
+    <ol class="steps">
+      {% set steps = [
+        ('Fetch the catalogue','The server downloads NASA\'s composite planet table (pscomppars) through the Exoplanet Archive TAP service, or reads a local pscomppars.csv when it is offline.'),
+        ('Build the label, then delete the radius','Planets with a measured radius are labelled rocky if they are smaller than the cutoff (1.6 Earth radii by default). The radius column is then dropped.'),
+        ('Split first','A stratified test set is locked away before anything is learned, so the final scores are honest.'),
+        ('Clean inside the pipeline','Imputation, scaling and one-hot encoding sit inside a ColumnTransformer and are fitted on training planets only.'),
+        ('Compare and tune','Cross-validation compares a baseline with three models, and a randomised or grid search tunes the chosen one.'),
+        ('Test once, then check for bias','The tuned pipeline is scored once on the held-out planets. A bias ablation then removes the detection features to show how much skill depended on how planets were found.') ] %}
+      {% for t,d in steps %}<li class="step"><div><h3>{{ t }}</h3><p>{{ d }}</p></div></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="lab">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Try it</span><h2>The rocky cutoff</h2><p>The whole project rests on one number: the radius below which a planet counts as rocky. Move the slider and watch our own Solar System, and then NASA's catalogue, change sides.</p></div>
+    <div class="card lab">
+      <div class="lab-top">
+        <div class="range-wrap"><label for="cut"><span>Rocky if the radius is smaller than</span><b id="cutVal">1.6 R⊕</b></label><input id="cut" type="range" min="1" max="4" step="0.1" value="1.6"></div>
+        <div class="muted" style="font-size:.88rem;max-width:340px">Radii are the real values for the eight planets, in Earth radii. The default of 1.6 follows studies of Kepler planets, which suggest that larger planets usually carry thick gas or ice layers.</div>
+      </div>
+      <div class="lab-planets" id="labPlanets"></div>
+      <div class="lab-foot">
+        <div class="live-box"><div id="labDonut" style="min-width:210px"></div></div>
+        <div style="flex:1;min-width:240px"><b style="font:400 1.15rem var(--font-d)" id="labTitle">NASA catalogue</b><p class="muted" id="labMsg" style="margin:6px 0 14px;font-size:.93rem">Checking whether the catalogue is loaded…</p><a class="btn btn-ghost btn-sm" href="/dashboard#explore">Explore the catalogue</a></div>
+      </div>
+    </div>
+    <figure style="margin-top:28px"><img src="{{ asset('img/bg/lineup.webp') }}" width="1435" height="380" alt="The eight planets of the Solar System drawn to the same scale" loading="lazy" decoding="async" style="width:100%;max-width:980px;height:auto"><figcaption>The eight planets drawn to scale, from Mercury to Neptune. Rendered for this site, not photographs.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section alt" id="detection">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Why bias matters</span><h2>How planets are found</h2><p>Each detection method favours a different kind of planet, which is why the catalogue is not a fair sample of the galaxy. Transits favour large planets on short orbits, radial velocity favours heavy planets close to their star, and imaging favours young, hot giants far away.</p></div>
+    <div class="figgrid">
+      <figure><h3>Transit</h3><div class="fig"><img src="{{ asset('img/fig/transit.svg') }}" width="640" height="300" alt="Diagram of a planet crossing a star and the resulting dip in brightness" loading="lazy" decoding="async"></div><figcaption>A planet crossing its star dims the light slightly. The depth of the dip gives the planet's size.</figcaption></figure>
+      <figure><h3>Radial velocity</h3><div class="fig"><img src="{{ asset('img/fig/rv.svg') }}" width="640" height="300" alt="Diagram of a star wobbling and the resulting velocity curve" loading="lazy" decoding="async"></div><figcaption>A planet's pull makes its star wobble. The wobble gives a minimum mass.</figcaption></figure>
+      <figure><h3>Microlensing</h3><div class="fig"><img src="{{ asset('img/fig/microlensing.svg') }}" width="640" height="300" alt="Diagram of a star and planet bending light from a more distant star" loading="lazy" decoding="async"></div><figcaption>A star and planet passing in front of a distant star briefly magnify its light.</figcaption></figure>
+      <figure><h3>Direct imaging</h3><div class="fig"><img src="{{ asset('img/fig/imaging.svg') }}" width="640" height="300" alt="Diagram of a star's glare masked so a faint planet can be seen" loading="lazy" decoding="async"></div><figcaption>Blocking the star's glare lets very bright, widely separated planets show up.</figcaption></figure>
+    </div>
+    <p style="margin-top:28px"><a class="link-arrow" href="/discover#detection">Try the transit simulator</a></p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">The dashboard</span><h2>What you can do with it</h2><p>Every control is connected to the real pipeline running on the server.</p></div>
+    <div class="defs">
+      <div><h3>Choose the setup</h3><p>Pick the imputer, scaler, rocky cutoff, test size, random seed and which groups of features the model may use.</p></div>
+      <div><h3>Compare and tune</h3><p>Cross-validate a dummy baseline against Logistic Regression, Random Forest and HistGradientBoosting, then tune one with a randomised or grid search.</p></div>
+      <div><h3>Read honest results</h3><p>F1, ROC-AUC, PR-AUC and accuracy on a held-out test set, with ROC and precision-recall curves and a confusion matrix.</p></div>
+      <div><h3>See what it relies on</h3><p>Permutation importance shows which features the model depends on, and the bias ablation compares runs with and without the detection features.</p></div>
+      <div><h3>Try a planet</h3><p>Describe a star and an orbit, or load a preset, and read the rocky probability from the model you trained.</p></div>
+      <div><h3>Keep what you make</h3><p>Compare past runs, and download the trained pipeline as a .joblib file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="technology">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Technology</span><h2>What it is built with</h2><p>Everything listed here is used by the project's source code.</p></div>
+    <div class="techcols">
+      <div><h3>Machine learning</h3><ul>
+        <li><b>scikit-learn Pipeline</b> with a ColumnTransformer</li>
+        <li>LogisticRegression, RandomForest, HistGradientBoosting and a Dummy baseline</li>
+        <li>SimpleImputer with indicators, three scalers, OneHotEncoder</li>
+        <li>RandomizedSearchCV, GridSearchCV, StratifiedKFold, permutation importance</li></ul></div>
+      <div><h3>Data</h3><ul>
+        <li><b>NASA Exoplanet Archive</b>, pscomppars table via the TAP service</li>
+        <li>pandas and NumPy for preparation and summaries</li>
+        <li>joblib to export the trained pipeline</li></ul></div>
+      <div><h3>Application</h3><ul>
+        <li><b>Flask</b> serves this site and exposes the unchanged pipeline_core module as a JSON API</li>
+        <li>The original <b>Streamlit</b> app still runs the same pipeline</li>
+        <li>Plain HTML, CSS and JavaScript. Charts are drawn as SVG by a small script, and the Explore page has one WebGL planet viewer</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
+    <div class="faq">
+      {% set faqs = [
+        ('What does "rocky" mean here?','A planet counts as rocky when its measured radius is below a cutoff, 1.6 Earth radii by default and adjustable from 1.0 to 4.0. It is a size-based stand-in for composition, not a measurement of what the planet is made of.'),
+        ('Does it tell me whether a planet is habitable?','No. The model only estimates whether a planet is probably small enough to be rocky. Habitability depends on atmosphere, water, temperature and much more.'),
+        ('Why is the radius deleted after the label is built?','If the model could see the radius, predicting a radius-based label would be trivial and the score would mean nothing. This is called target leakage. The code deletes the column and asserts that it is gone.'),
+        ('How accurate is the model?','That depends on your settings, so this site never quotes a number in advance. Train a pipeline in the dashboard and read the held-out test scores and the cross-validation score, which should be close if the model generalises.'),
+        ('What is the bias ablation?','Telescopes find different planets in different ways. The ablation retrains the same model with and without the detection features (method, facility, year, brightness, distance) and reports how much performance changes.'),
+        ('Where does the data come from?','From the NASA Exoplanet Archive pscomppars table, downloaded on first run. If the server is offline, save the table as pscomppars.csv in the project folder. When no data is loaded the dashboard says so instead of showing placeholder charts.'),
+        ('Is my data stored?','No personal data is collected. Your pipeline and run history live in server memory only, and a random browser ID in local storage links your requests to your session. The Privacy Policy has the details.') ] %}
+      {% for q,a in faqs %}<details class="faq-item"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="cta">
+      <h2>Train your own classifier</h2>
+      <p>Open the dashboard, pick a model, press Train, and see how well a star and an orbit can tell rocky from not.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="/dashboard#train">Open the dashboard</a><a class="btn btn-ghost" href="/docs">Read the documentation</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/charts.js') }}" defer></script><script src="{{ asset('js/home.js') }}" defer></script>{% endblock %}

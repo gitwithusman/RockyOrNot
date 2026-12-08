@@ -1,0 +1,67 @@
+/* cosmos.css — futuristic space theme layer on top of site.css (glass, glow, depth, motion). */
+:root{--glow:rgba(91,189,174,.35);--glow-a:rgba(217,164,65,.35);--glass:rgba(16,22,34,.58);--glass-b:rgba(120,150,190,.22)}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+.js body::before,.js body::after{display:none}
+body{background:#05070d}
+/* translucent surfaces so the universe shows through */
+.hero{background:linear-gradient(100deg,rgba(5,7,13,.78) 0%,rgba(5,7,13,.35) 60%,rgba(5,7,13,.1) 100%)}
+.hero::before{display:none}
+.page-hero{background:linear-gradient(rgba(5,7,13,.25),rgba(5,7,13,.7)),radial-gradient(60% 120% at 80% 0,rgba(91,141,200,.18),transparent 70%)}
+.section.alt{background:rgba(10,15,24,.62);backdrop-filter:blur(3px)}
+.site-footer{background:linear-gradient(rgba(5,7,13,.55),rgba(5,7,13,.92))}
+.site-header{background:rgba(8,11,18,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:rgba(120,150,190,.18)}
+#scrollBar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--teal),var(--amber));box-shadow:0 0 10px var(--glow-a);pointer-events:none}
+/* glass cards with glowing edges */
+.card,.fig{background:var(--glass);border-color:var(--glass-b);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 18px 40px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(140,190,230,.14),transparent 70%)}
+.tilt:hover::after{opacity:1}
+.card:hover,.fig:hover{border-color:rgba(91,189,174,.55);box-shadow:0 22px 50px -22px rgba(0,0,0,.9),0 0 26px -6px var(--glow)}
+/* headings: gradient accent + word reveal */
+.hero h1 em,.page-hero h1 em{background:linear-gradient(100deg,#f0c36a,#5bbdae);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.01em;text-shadow:0 0 40px rgba(91,141,200,.25)}
+.eyebrow,.chip{text-shadow:0 0 18px var(--glow-a)}
+.js .wsplit .wd{display:inline-block;opacity:0;transform:translateY(.55em) rotateX(-55deg);transform-origin:50% 100%;transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i)*55ms + 120ms)}
+.js .wsplit.in .wd{opacity:1;transform:none}
+.js [data-reveal]{transform:translateY(22px) scale(.985);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js [data-reveal].in{transform:none}
+/* hero: layered 3D planets with orbit ring */
+.hero-art{perspective:1000px;transform-style:preserve-3d}
+.hero-art img{transition:transform .25s ease-out;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(91,141,200,.25))}
+.hero-art .a1{transform:translate3d(calc(var(--px,0px)*1.2),calc(var(--py,0px)*1.2),60px)}
+.hero-art .a2{transform:translate3d(calc(var(--px,0px)*-1.6),calc(var(--py,0px)*-1.6),120px)}
+.hero-art .a3{transform:translate3d(calc(var(--px,0px)*2.2),calc(var(--py,0px)*2.2),30px)}
+.hero-art::before{content:"";position:absolute;left:-6%;right:-6%;top:28%;bottom:28%;border:1px solid rgba(217,164,65,.35);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 24px -4px rgba(217,164,65,.25)}
+.hero-art::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px var(--glow-a);left:50%;top:50%;margin:-5px;offset-path:ellipse(50% 22% at 50% 50%)}
+/* buttons */
+.btn{position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .25s,background .2s,border-color .2s}
+.btn-primary{background:linear-gradient(135deg,#e8b958,#d9a441 55%,#c98f2e);box-shadow:0 8px 24px -10px var(--glow-a)}
+.btn-primary:hover{box-shadow:0 10px 30px -6px rgba(217,164,65,.6);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.03);backdrop-filter:blur(4px)}
+.btn-ghost:hover{box-shadow:0 0 22px -6px var(--glow-a);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+/* nav */
+.nav-links a.nl.active,.nav-links button.nl.active{color:#fff;border-bottom-color:var(--amber);text-shadow:0 0 14px var(--glow-a)}
+.nav-links a.nl:hover{text-shadow:0 0 12px rgba(255,255,255,.35)}
+.logo svg{transition:transform .6s var(--ease)}.logo:hover svg{transform:rotate(360deg)}
+/* footer glow */
+.site-footer{position:relative}
+.site-footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--amber),transparent);box-shadow:0 0 18px var(--glow)}
+.foot-grid li a{transition:color .2s,padding-left .2s}.foot-grid li a:hover{padding-left:6px;color:var(--amber)}
+/* page transitions + entry */
+@media (prefers-reduced-motion:no-preference){
+  main{animation:pageIn .6s var(--ease) both}
+  html.leaving main,html.leaving .site-footer{opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+  @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-art img.a1{animation:floatA 9s ease-in-out infinite}.hero-art img.a2{animation:floatB 11s ease-in-out infinite}.hero-art img.a3{animation:floatA 7s ease-in-out infinite}
+  @keyframes floatA{50%{margin-top:-12px}}@keyframes floatB{50%{margin-top:14px}}
+  .hero-art::after{animation:orbitDot 14s linear infinite}@keyframes orbitDot{to{offset-distance:100%}}
+  .hero-art::after{offset-distance:0%}
+  .chip{animation:chipGlow 4s ease-in-out infinite alternate}@keyframes chipGlow{to{text-shadow:0 0 26px rgba(217,164,65,.7)}}
+}
+@media (prefers-reduced-motion:reduce){.hero-art::after{display:none}.tilt{transform:none!important}}
+@media (max-width:760px){.card,.fig{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(16,22,34,.82)}.hero h1{font-size:clamp(2.4rem,12vw,3.4rem)}.hero-art::before{display:none}}
+.page-dashboard #cosmos{opacity:.5}.page-contact #cosmos,.page-docs #cosmos{opacity:.8}
+@media (max-width:1080px){.site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,11,18,.94)}}

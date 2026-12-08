@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}About the Project — Rocky or Not?{% endblock %}
+{% block desc %}Background, objectives, method and future work of Rocky or Not?, a leakage-free machine-learning pipeline on NASA's exoplanet catalogue.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <span class="crumbs"><a href="/">Home</a> / About</span>
+  <h1>About the project</h1>
+  <p>Rocky or Not? is a Programming for AI project that asks a simple question and tries to answer it without cheating.</p>
+</div></section>
+
+<section class="section-tight">
+  <div class="container split wide-l">
+    <div>
+      <h2>What the project is</h2>
+      <p class="lede">An end-to-end machine-learning pipeline, built with scikit-learn on the NASA Exoplanet Archive, that sorts confirmed exoplanets into rocky and not rocky.</p>
+      <p class="muted">It works from the planet's orbit, its host star, its planetary system and the way it was discovered, and it never sees the planet's size. Every step is adjustable and visible: the radius cutoff, imputation, scaling, feature groups, the model, the hyper-parameter search and the validation scheme.</p>
+      <p class="muted">The original interface is a Streamlit app. This website adds a dashboard, educational pages and documentation on top of the same pipeline code, which is unchanged.</p>
+    </div>
+    <figure>
+      <div class="fig" style="display:flex;gap:14px;align-items:center;justify-content:center">
+        <img src="{{ asset('img/planets/earth.webp') }}" width="550" height="560" alt="Illustration of an Earth-like planet" style="width:46%" loading="lazy" decoding="async">
+        <img src="{{ asset('img/planets/jupiter.webp') }}" width="560" height="559" alt="Illustration of a banded gas giant" style="width:54%" loading="lazy" decoding="async">
+      </div>
+      <figcaption>Left: a small, rocky world. Right: a gas giant. The project draws the line between them at a chosen radius. Illustrations rendered for this site.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt"><div class="container split">
+  <div><span class="eyebrow">The problem</span><h2>Why it is harder than it looks</h2>
+    <p class="muted">A transiting planet's radius is easy to measure, but for many worlds we know the orbit and the star far better than the composition. Projects on this data often leak the answer: if radius, mass or density is visible to the model, "rocky or not" becomes almost trivial.</p>
+    <p class="muted">And because telescopes favour certain planets, a model can learn how a planet was found rather than what it is.</p></div>
+  <div><span class="eyebrow">The objectives</span><h2>What the pipeline sets out to do</h2>
+    <ul class="muted"><li>Use the radius only to create the label, then delete it.</li><li>Fit all preprocessing inside the pipeline, on training data only.</li><li>Compare models and tune the chosen one with cross-validation.</li><li>Report honest scores on a held-out test set.</li><li>Measure detection bias with a feature-group ablation.</li></ul></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="sec-head"><span class="eyebrow">Method</span><h2>How it was built</h2></div>
+  <ol class="timeline">
+    <li class="tl"><span class="yr">Step 1</span><div><h3>Select and fetch the data</h3><p>The composite planet table is queried from the NASA Exoplanet Archive TAP service with a fixed list of 19 columns covering orbit, star, system, discovery and radius.</p></div></li>
+    <li class="tl"><span class="yr">Step 2</span><div><h3>Create the target and guard against leakage</h3><p>Rocky means a radius below the cutoff. Radius, the spectral-type text and the planet name are then dropped, and an assertion checks that radius, mass and density are absent.</p></div></li>
+    <li class="tl"><span class="yr">Step 3</span><div><h3>Compose the pipeline</h3><p>A ColumnTransformer imputes and scales numeric columns and one-hot encodes categorical ones, followed by the chosen classifier.</p></div></li>
+    <li class="tl"><span class="yr">Step 4</span><div><h3>Cross-validate, tune, test once</h3><p>Stratified K-fold cross-validation compares models and drives the randomised or grid search. The held-out test set is used once.</p></div></li>
+    <li class="tl"><span class="yr">Step 5</span><div><h3>Explain and stress-test</h3><p>Permutation importance and a detection-feature ablation show what the model relies on.</p></div></li>
+    <li class="tl"><span class="yr">Step 6</span><div><h3>Deliver</h3><p>The Streamlit interface was kept. A Flask backend now exposes the same pipeline to this site's dashboard.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="section alt"><div class="container split">
+  <div><span class="eyebrow">Audience and scope</span><h2>Who it is for</h2>
+    <p class="muted">Students and instructors of machine learning, astronomy enthusiasts, and anyone curious about how data science is applied to a real scientific catalogue.</p>
+    <h3 style="margin-top:28px">Possible future work</h3>
+    <ul class="muted"><li>Add measured planet mass, or multi-class labels (rocky, sub-Neptune, giant).</li><li>Account for measurement uncertainty and selection effects explicitly.</li><li>Add model calibration and SHAP-style explanations.</li><li>Keep run history in a database rather than in memory.</li></ul></div>
+  <figure><div class="fig"><img src="{{ asset('img/bg/galaxy.webp') }}" width="1100" height="1100" alt="Illustration of a spiral galaxy" loading="lazy" decoding="async"></div><figcaption>Every confirmed exoplanet so far lies within a small neighbourhood of our own galaxy. Illustration generated for this site.</figcaption></figure>
+</div></section>
+
+<section class="section-tight"><div class="container">
+  <h2>Development team</h2>
+  <p class="muted" style="max-width:640px">Developed as part of the <b>Programming for AI Project — 2027</b>. Team member names were not provided with the source files; add them here when available.</p>
+</div></section>
+{% endblock %}
